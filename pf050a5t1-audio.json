@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "channels": {
+    "combat": 0.8,
+    "special": 0.8,
+    "interface": 0.7,
+    "music": 0.5
+  },
+  "master": 0.75,
+  "events": {
+    "attack.light": {
+      "channel": "combat",
+      "asset": null,
+      "gain": 1
+    },
+    "attack.heavy": {
+      "channel": "combat",
+      "asset": null,
+      "gain": 1
+    },
+    "impact.light": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX01"
+    },
+    "impact.heavy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX02"
+    },
+    "impact.block": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX07"
+    },
+    "impact.throw": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.65,
+      "sample": "SFX14"
+    },
+    "movement.jump": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.25,
+      "sample": "SFX08"
+    },
+    "movement.land": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.3,
+      "sample": "SFX09"
+    },
+    "movement.dash": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.25,
+      "sample": "SFX10"
+    },
+    "movement.run": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.22,
+      "sample": "SFX11"
+    },
+    "movement.fall": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX12"
+    },
+    "movement.recover": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.3,
+      "sample": "SFX13"
+    },
+    "special.riff": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.85,
+      "sample": "SFX-SP01A"
+    },
+    "special.muscle": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "SFX-SP02"
+    },
+    "special.smartGlasses": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.5,
+      "sample": "SFX-SP03"
+    },
+    "special.smoke": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.6,
+      "sample": "SFX-SP04"
+    },
+    "special.grab": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "special.grab2": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "ultimate.start": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "ultimate.hit": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "ultimate.end": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "round.ready": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1
+    },
+    "round.fight": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1
+    },
+    "round.ko": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1
+    },
+    "round.time": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1
+    },
+    "match.win": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1
+    },
+    "music.stage": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS04",
+      "loop": true
+    },
+    "music.entrance": {
+      "channel": "music",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.75,
+      "sample": "SFX-ENT01"
+    },
+    "music.victory": {
+      "channel": "music",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.85,
+      "sample": "SFX-VIC01"
+    },
+    "music.defeat": {
+      "channel": "music",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.65,
+      "sample": "SFX-LOS01"
+    },
+    "attack.punchLight": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH01"
+    },
+    "attack.kickLight": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH02"
+    },
+    "attack.punchHeavy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH03"
+    },
+    "attack.kickHeavy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH04"
+    },
+    "impact.blunt": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "SFX15"
+    },
+    "movement.walk": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.2,
+      "sample": "SFX16"
+    },
+    "special.riffImpact": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.85,
+      "sample": "SFX-SP01B"
+    },
+    "movement.dizzy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.45,
+      "sample": "SFX17"
+    },
+    "music.title": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS01",
+      "loop": true
+    },
+    "music.characters": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS02",
+      "loop": true
+    },
+    "music.scenario": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS03",
+      "loop": true
+    }
+  }
+}
