@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "channels": {
+    "combat": 0.8,
+    "special": 0.8,
+    "interface": 0.7,
+    "music": 0.5
+  },
+  "master": 0.75,
+  "events": {
+    "attack.light": {
+      "channel": "combat",
+      "asset": null,
+      "gain": 1
+    },
+    "attack.heavy": {
+      "channel": "combat",
+      "asset": null,
+      "gain": 1
+    },
+    "impact.light": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX01"
+    },
+    "impact.heavy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX02"
+    },
+    "impact.block": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX07"
+    },
+    "impact.throw": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.65,
+      "sample": "SFX14"
+    },
+    "movement.jump": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.25,
+      "sample": "SFX08"
+    },
+    "movement.land": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.3,
+      "sample": "SFX09"
+    },
+    "movement.dash": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.25,
+      "sample": "SFX10"
+    },
+    "movement.run": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.22,
+      "sample": "SFX11"
+    },
+    "movement.fall": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 1,
+      "sample": "SFX12"
+    },
+    "movement.recover": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABAAA",
+      "gain": 0.3,
+      "sample": "SFX13"
+    },
+    "special.riff": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.85,
+      "sample": "SFX-SP01A"
+    },
+    "special.muscle": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "SFX-SP02"
+    },
+    "special.smartGlasses": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.5,
+      "sample": "SFX-SP03"
+    },
+    "special.smoke": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.6,
+      "sample": "SFX-SP04"
+    },
+    "special.grab": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "special.grab2": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "ultimate.start": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "ultimate.hit": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "ultimate.end": {
+      "channel": "special",
+      "asset": null,
+      "gain": 1
+    },
+    "round.ready": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI08 · Ronda",
+      "synth": [
+        [
+          0,
+          0.28,
+          105,
+          48,
+          "triangle",
+          0.5
+        ],
+        [
+          0.12,
+          0.26,
+          210,
+          90,
+          "triangle",
+          0.18
+        ]
+      ]
+    },
+    "round.fight": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI09 · FIGHT",
+      "synth": [
+        [
+          0,
+          0.55,
+          880,
+          880,
+          "sine",
+          0.26
+        ],
+        [
+          0,
+          0.38,
+          1327,
+          1327,
+          "sine",
+          0.18
+        ],
+        [
+          0,
+          0.22,
+          2200,
+          1900,
+          "sine",
+          0.12
+        ],
+        [
+          0,
+          0.11,
+          180,
+          60,
+          "triangle",
+          0.3
+        ]
+      ]
+    },
+    "round.ko": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI10 · K.O.",
+      "synth": [
+        [
+          0,
+          0.48,
+          95,
+          28,
+          "triangle",
+          0.55
+        ],
+        [
+          0,
+          0.21,
+          950,
+          120,
+          "sawtooth",
+          0.13
+        ],
+        [
+          0.06,
+          0.38,
+          170,
+          55,
+          "triangle",
+          0.22
+        ]
+      ]
+    },
+    "round.time": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI11 · TIME OVER",
+      "synth": [
+        [
+          0,
+          0.18,
+          510,
+          510,
+          "triangle",
+          0.26
+        ],
+        [
+          0.24,
+          0.18,
+          510,
+          510,
+          "triangle",
+          0.26
+        ],
+        [
+          0.48,
+          0.31,
+          350,
+          180,
+          "triangle",
+          0.23
+        ]
+      ]
+    },
+    "match.win": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1
+    },
+    "music.stage": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS04",
+      "loop": true
+    },
+    "music.entrance": {
+      "channel": "music",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.75,
+      "sample": "SFX-ENT01"
+    },
+    "music.victory": {
+      "channel": "music",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.85,
+      "sample": "SFX-VIC01"
+    },
+    "music.defeat": {
+      "channel": "music",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.65,
+      "sample": "SFX-LOS01"
+    },
+    "attack.punchLight": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH01"
+    },
+    "attack.kickLight": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH02"
+    },
+    "attack.punchHeavy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH03"
+    },
+    "attack.kickHeavy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "WSH04"
+    },
+    "impact.blunt": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 1,
+      "sample": "SFX15"
+    },
+    "movement.walk": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.2,
+      "sample": "SFX16"
+    },
+    "special.riffImpact": {
+      "channel": "special",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.85,
+      "sample": "SFX-SP01B"
+    },
+    "movement.dizzy": {
+      "channel": "combat",
+      "asset": "data:audio/wav;base64,AAAABBAAA",
+      "gain": 0.45,
+      "sample": "SFX17"
+    },
+    "music.title": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS01",
+      "loop": true
+    },
+    "music.characters": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS02",
+      "loop": true
+    },
+    "music.scenario": {
+      "channel": "music",
+      "asset": null,
+      "gain": 0.6,
+      "sample": "MUS03",
+      "loop": true
+    },
+    "ui.navigate": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI01 · Navegación",
+      "synth": [
+        [
+          0,
+          0.075,
+          680,
+          950,
+          "triangle",
+          0.22
+        ]
+      ]
+    },
+    "ui.confirm": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI02 · Confirmar",
+      "synth": [
+        [
+          0,
+          0.1,
+          440,
+          660,
+          "triangle",
+          0.24
+        ],
+        [
+          0.08,
+          0.16,
+          880,
+          1100,
+          "sine",
+          0.28
+        ]
+      ]
+    },
+    "ui.cancel": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI03 · Retroceder",
+      "synth": [
+        [
+          0,
+          0.18,
+          750,
+          220,
+          "triangle",
+          0.25
+        ]
+      ]
+    },
+    "ui.error": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI04 · Error",
+      "synth": [
+        [
+          0,
+          0.12,
+          150,
+          120,
+          "square",
+          0.11
+        ],
+        [
+          0.16,
+          0.1,
+          125,
+          90,
+          "square",
+          0.1
+        ]
+      ]
+    },
+    "ui.character": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI05 · Personaje",
+      "synth": [
+        [
+          0,
+          0.25,
+          160,
+          48,
+          "triangle",
+          0.4
+        ],
+        [
+          0,
+          0.18,
+          1200,
+          220,
+          "triangle",
+          0.18
+        ],
+        [
+          0.08,
+          0.19,
+          660,
+          880,
+          "sine",
+          0.16
+        ]
+      ]
+    },
+    "ui.scenario": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI06 · Escenario",
+      "synth": [
+        [
+          0,
+          0.1,
+          500,
+          750,
+          "triangle",
+          0.2
+        ],
+        [
+          0.09,
+          0.2,
+          1000,
+          1200,
+          "sine",
+          0.24
+        ]
+      ]
+    },
+    "ui.vs": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI07 · VS",
+      "synth": [
+        [
+          0,
+          0.36,
+          95,
+          35,
+          "triangle",
+          0.46
+        ],
+        [
+          0,
+          0.2,
+          950,
+          150,
+          "sawtooth",
+          0.12
+        ],
+        [
+          0.1,
+          0.3,
+          280,
+          95,
+          "triangle",
+          0.22
+        ]
+      ]
+    },
+    "ui.full": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI12 · Energía completa",
+      "synth": [
+        [
+          0,
+          0.11,
+          523,
+          523,
+          "triangle",
+          0.22
+        ],
+        [
+          0.1,
+          0.11,
+          659,
+          659,
+          "triangle",
+          0.22
+        ],
+        [
+          0.2,
+          0.28,
+          1047,
+          1047,
+          "sine",
+          0.32
+        ]
+      ]
+    },
+    "ui.pause": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI14 · Pausa",
+      "synth": [
+        [
+          0,
+          0.18,
+          650,
+          325,
+          "sine",
+          0.24
+        ],
+        [
+          0.1,
+          0.12,
+          325,
+          260,
+          "triangle",
+          0.16
+        ]
+      ]
+    },
+    "ui.resume": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI15 · Reanudar",
+      "synth": [
+        [
+          0,
+          0.11,
+          325,
+          520,
+          "triangle",
+          0.22
+        ],
+        [
+          0.1,
+          0.18,
+          650,
+          880,
+          "sine",
+          0.25
+        ]
+      ]
+    },
+    "ui.perfect": {
+      "channel": "interface",
+      "asset": null,
+      "gain": 1,
+      "label": "UI16 · Perfect",
+      "synth": [
+        [
+          0,
+          0.18,
+          523,
+          523,
+          "triangle",
+          0.23
+        ],
+        [
+          0.13,
+          0.18,
+          659,
+          659,
+          "triangle",
+          0.22
+        ],
+        [
+          0.26,
+          0.18,
+          784,
+          784,
+          "triangle",
+          0.22
+        ],
+        [
+          0.39,
+          0.38,
+          1047,
+          1047,
+          "sine",
+          0.29
+        ],
+        [
+          0.39,
+          0.35,
+          784,
+          784,
+          "sine",
+          0.12
+        ]
+      ]
+    }
+  }
+}
