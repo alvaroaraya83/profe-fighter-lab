@@ -34,7 +34,7 @@ async function loadMaestro090(profile){
  const b=await r.json();if(b.schema!=="pf-maestro-v090a1"||b.cell?.join(",")!=="480,440"||b.anchor?.join(",")!=="240,380")throw Error("Banco PF090 incompatible");
  const entries=await Promise.all(Object.entries(maeCode090).map(async([k,c])=>{let a=b.animations?.[c];if(!a?.frames?.length)throw Error("Falta "+c);let frames=await Promise.all(a.frames.map(async src=>{let im=await imageURI(src);if(im.width!==480||im.height!==440)throw Error("Dimensiones "+c);return im}));return [k,frames]}));
  let d=Object.fromEntries(entries);let old=await window.PFMaestroLoader.load(profile);d.smokeFX=old.smokeFX;if(!d.smokeFX?.length)throw Error("Falta el efecto de humo original");
- d.blow=d.punch;d.hitAir=d.hitStrong;d.airpunch=[d.airpunch[1],...d.airpunch.slice(1)];d.ultA=d.smoke.slice(0,8);d.ultB=d.muscle.slice(3,8);d.ultC=d.smartGlasses.slice(2,8);d.ultD=d.riff.slice(1,8);d.ultEnd=d.riff.slice(7);
+ d.recoverBack[0]=d.fallBack.at(-1);d.recoverFront[0]=d.fallFront.at(-1);d.recoverBack[d.recoverBack.length-1]=d.idle[0];d.recoverFront[d.recoverFront.length-1]=d.idle[0];d.blow=d.punch;d.hitAir=d.hitStrong;d.airpunch=[d.airpunch[1],...d.airpunch.slice(1)];d.ultA=d.smoke.slice(0,8);d.ultB=d.muscle.slice(3,8);d.ultC=d.smartGlasses.slice(2,8);d.ultD=d.riff.slice(1,8);d.ultEnd=d.riff.slice(7);
  maePortrait090=await imageURI(b.portrait);if(stage.roster)stage.roster.CHR01=maePortrait090;return d;
 }
 function maeFrame090(k,t,loop,p){
