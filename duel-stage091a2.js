@@ -66,26 +66,64 @@ async function loadCua(){if(cuaLoading||cuaReady)return;cuaLoading=true;try{cons
 function cuaFrame(p){const a=cua[p.state]||cua.idle;if(!a?.frames.length)return null;let f=a.frames[clamp(p.index,0,a.frames.length-1)];return{f,s:f.scaleOverride||a.scale}}
 function startCuaSpecial(p,num){let k="csp"+num;if(!canSpecial(p)||!pay(p,cuaSpecs[k].cost))return false;clearMotion(p);p.guard=p.low=p.running=false;p.dash=0;p.attack={kind:k,t:0,hit:false,facing:p.facing,events:new Set()};set(p,num===4?"csp1":k);return true}
 function cuaOnce(a,id,t,at,fn){if(t>=at&&!a.events.has(id)){a.events.add(id);fn()}}
-function launchCua(p,k,offset=0){let dir=p.attack?.facing||p.facing;projectiles.push({cua:true,k,owner:p.id,dir,x:p.x+dir*(k==="csp1"?67:58),y:floor-(k==="csp1"?230:248)+offset,age:0,hit:false});emit("attack.punchHeavy",p)}
+function cuaMouth(p,dir){
+ let a=cua.csp2,f=a?.frames[8];if(!f)return{x:p.x+dir*75,y:floor-p.lift-250};
+ let s=f.scaleOverride||a.scale;
+ return{x:p.x+dir*(f.sw*(225/274)-f.ax)*s,y:floor-p.lift+(f.sh*(58/317)-f.ay)*s};
+}
+function launchCua(p,k,offset=0){let dir=p.attack?.facing||p.facing,m=k==="csp2"?cuaMouth(p,dir):{x:p.x+dir*(k==="csp1"?67:58),y:floor-(k==="csp1"?230:248)+offset};projectiles.push({cua:true,k,owner:p.id,dir,x:m.x,y:m.y,age:0,hit:false});emit("attack.punchHeavy",p)}
 function advanceCuaSpecial(p,dt){let a=p.attack,r=ps[1-p.id];a.t+=dt;let k=a.kind,t=a.t,local=t;if(k==="csp4"){if(t<1100)k="csp1";else if(t<2400){k="csp2";local=t-1100}else{k="csp3";local=t-2400}}set(p,k);p.index=frame(k,local,false,p);
 if(k==="csp1"){[500,625,770].forEach((at,i)=>cuaOnce(a,"cap"+i,local,at,()=>launchCua(p,k,(i-1)*10)))}
-if(k==="csp2")cuaOnce(a,"rum",local,910,()=>launchCua(p,k));
+if(k==="csp2")cuaOnce(a,"rum",local,1040,()=>launchCua(p,k));
 if(k==="csp3")cuaOnce(a,"spin",local,220,()=>launchCua(p,k));
 if(t>=duration(a.kind,p)){p.attack=null;set(p,"idle")}}
 function drawCuaEffect(code,i,x,y,w,h,dir=1){let a=cua[code];if(!a?.frames.length)return;let f=a.frames[clamp(i,0,a.frames.length-1)];let s=Math.min(w/f.sw,h/f.sh);g.save();g.translate(x,y);g.scale(dir,1);g.drawImage(f.canvas,-f.sw*s/2,-f.sh*s/2,f.sw*s,f.sh*s);g.restore()}
-function stepCuaProjectile(q,dt){let p=ps[q.owner],r=ps[1-q.owner];q.age+=dt;let old=q.x,limit=q.k==="csp1"?1250:q.k==="csp2"?480:750;if(q.k==="csp1")q.x+=q.dir*510*dt/1000;else if(q.k==="csp3"){q.x=p.x;q.y=floor-165}else{q.x=p.x+q.dir*105;q.y=floor-235}
-let w=q.k==="csp1"?43:q.k==="csp2"?155:210,h=q.k==="csp1"?55:q.k==="csp2"?105:220;let box={x:Math.min(old,q.x)-w/2,y:q.y-h/2,w:w+Math.abs(q.x-old),h};if(!q.hit&&overlap(box,rect(r))){q.hit=true;hurt(p,r,q.k,r.guard&&(q.k!=="csp3"||!r.low),q.dir);if(q.k==="csp1")return false}return q.age<limit&&q.x>-150&&q.x<950}
-function drawCuaProjectile(q){let code=q.k==="csp1"?"FX01":q.k==="csp2"?"FX02":"FX03",n=cua[code]?.frames.length||1;let i=q.k==="csp1"?Math.floor(q.age/65)%n:Math.min(n-1,Math.floor(q.age/(q.k==="csp2"?60:95)));drawCuaEffect(code,i,q.x,q.y,q.k==="csp1"?54:q.k==="csp2"?215:260,q.k==="csp1"?55:q.k==="csp2"?110:245,q.dir)}
-function startCuaUlt(p){if(!canSpecial(p)||!pay(p,100))return false;let r=ps[1-p.id],dir=r.x>=p.x?1:-1;p.facing=dir;p.guard=p.low=p.running=false;p.dash=0;p.attack={kind:"ult",t:0,hit:true,facing:dir};set(p,"cUltimate");ultimate={cua:true,p,r,dir,t:0,events:new Set(),damage:0,truckX:dir>0?-400:1200,origin:r.x,locked:false};emit("ultimate.start",p);audio?.musicLevel(.25);return true}
-function stepCuaUlt(dt){let z=ultimate,{p,r,dir}=z;z.t+=dt;let t=z.t;set(p,t<1150?"cUltimate":"idle");p.index=frame(p.state,t,false,p);let u=clamp((t-850)/1250,0,1);z.truckX=(dir>0?-400:1200)+(z.origin-dir*50-(dir>0?-400:1200))*u;
-if(t<2100)advance(r,p,dt);
-cuaOnce(z,"truck",t,2050,()=>{if(!r.down&&Math.abs(r.x-z.origin)<170){if(r.guard){record(p,"ult",60,true);lifeLoss(r,60);emit("impact.block",r)}else{z.locked=true;r.attack=null;r.jump=-1;r.lift=0;ultDamageM(z,240,"hitStrong");knockdown(r,"Back")}}});
-if(t>=2100&&t<3700)z.truckX=z.origin-dir*50;
-cuaOnce(z,"crates",t,2950,()=>{if(z.locked){ultDamageM(z,160,"hitStrong");knockdown(r,"Back")}});
-if(r.down){r.down.t+=dt;set(r,"fall"+r.down.side);r.index=frame(r.state,r.down.t,false,r)}
-if(t>=3700)z.truckX=z.origin-dir*50+dir*(t-3700)*.9;
-if(t>=4800){p.attack=null;set(p,"idle");ultimate=null;audio?.musicLevel(1);emit("ultimate.end",p);separate()}}
-function drawCuaUlt(z){let t=z.t,dir=z.dir;if(t<850)return;let x=z.truckX;for(let dx of [-177,147])drawCuaEffect("FX05",Math.floor(t/70)%6,x+dir*dx,floor-35,70,70,dir);drawCuaEffect("FX04",0,x,floor-126,530,240,dir);if(t>=2180&&t<3600){let i=Math.min(7,Math.floor((t-2180)/150));drawCuaEffect("FX07",i,z.origin,floor-135,260,270,dir);for(let j=0;j<6;j++){let a=(t-2300-j*95)/750;if(a>=0&&a<=1){drawCuaEffect("FX06",(Math.floor(a*16)+j)%8,z.origin+dir*(j-3)*22,floor-180+a*155,42,65,dir)}}}}
+function stepCuaProjectile(q,dt){let p=ps[q.owner],r=ps[1-q.owner];q.age+=dt;let old=q.x,limit=q.k==="csp1"?1250:q.k==="csp2"?480:750;if(q.k==="csp1")q.x+=q.dir*510*dt/1000;else if(q.k==="csp3"){q.x=p.x;q.y=floor-165}else{/* rum retains its mouth origin during the splash */}
+let w=q.k==="csp1"?43:q.k==="csp2"?[50,105,205,215,215,215,200,175][Math.min(7,Math.floor(q.age/60))]:210,h=q.k==="csp1"?55:q.k==="csp2"?90:220;let box=q.k==="csp2"?{x:q.dir>0?q.x:q.x-w,y:q.y-h/2,w,h}:{x:Math.min(old,q.x)-w/2,y:q.y-h/2,w:w+Math.abs(q.x-old),h};if(!q.hit&&overlap(box,rect(r))){q.hit=true;hurt(p,r,q.k,r.guard&&(q.k!=="csp3"||!r.low),q.dir);if(q.k==="csp1")return false}return q.age<limit&&q.x>-150&&q.x<950}
+function drawCuaProjectile(q){let code=q.k==="csp1"?"FX01":q.k==="csp2"?"FX02":"FX03",n=cua[code]?.frames.length||1;let i=q.k==="csp1"?Math.floor(q.age/65)%n:Math.min(n-1,Math.floor(q.age/(q.k==="csp2"?60:95)));if(q.k==="csp2"){let f=cua[code]?.frames[i];if(!f)return;let s=215/f.sw;g.save();g.translate(q.x,q.y);g.scale(q.dir,1);g.drawImage(f.canvas,-10/543*215,-207/362*f.sh*s,f.sw*s,f.sh*s);g.restore()}else drawCuaEffect(code,i,q.x,q.y,q.k==="csp1"?54:260,q.k==="csp1"?55:245,q.dir)}
+const CUA_TRUCK={w:900,bodyH:900*819/1920,wheel:114,bodyBottom:40,rearInset:14,tailGap:36};
+function cuaTruckLayout(x,dir){
+ const t=CUA_TRUCK;return {front:x+dir*(t.w/2-14),rear:x-dir*(t.w/2-t.rearInset),cargoY:floor-t.bodyBottom-t.bodyH*.63,bodyY:floor-t.bodyBottom-t.bodyH/2,wheels:[x-dir*t.w*.334,x+dir*t.w*.284]};
+}
+function startCuaUlt(p){if(!canSpecial(p)||!pay(p,100))return false;let r=ps[1-p.id],dir=r.x>=p.x?1:-1;p.facing=dir;p.guard=p.low=p.running=false;p.dash=0;p.attack={kind:"ult",t:0,hit:true,facing:dir};set(p,"cUltimate");ultimate={cua:true,p,r,dir,t:0,events:new Set(),damage:0,truckX:dir>0?-600:1400,origin:r.x,locked:false,contactX:null,stopX:null,dropX:null};emit("ultimate.start",p);audio?.musicLevel(.25);return true}
+function stepCuaUlt(dt){
+ let z=ultimate,{p,r,dir}=z;z.t+=dt;let t=z.t,truck=CUA_TRUCK;
+ set(p,t<1150?"cUltimate":"idle");p.index=frame(p.state,t,false,p);
+ let startX=dir>0?-600:1400;
+ let contact=z.origin-dir*(truck.w/2-14),stop=z.origin+dir*(truck.w/2-truck.rearInset+truck.tailGap);
+ if(t<1850){advance(r,p,dt);z.truckX=startX+(contact-startX)*clamp((t-850)/1000,0,1)}
+ cuaOnce(z,"truck",t,1850,()=>{
+   if(!r.down&&Math.abs(r.x-z.origin)<170){
+    if(r.guard){record(p,"ult",60,true);lifeLoss(r,60);emit("impact.block",r)}
+    else{z.locked=true;r.attack=null;r.jump=-1;r.lift=0;ultDamageM(z,240,"hitStrong");knockdown(r,"Back")}
+   }
+   z.dropX=r.x;z.contactX=contact;z.stopX=z.dropX+dir*(truck.w/2-truck.rearInset+truck.tailGap);
+ });
+ if(t>=1850&&t<3050){let u=clamp((t-1850)/1200,0,1);z.truckX=(z.contactX??contact)+((z.stopX??stop)-(z.contactX??contact))*u}
+ if(t>=3050&&t<4750)z.truckX=z.stopX??stop;
+ cuaOnce(z,"crates",t,3650,()=>{if(z.locked){ultDamageM(z,160,"hitStrong");knockdown(r,"Back")}});
+ if(r.down){r.down.t+=dt;set(r,"fall"+r.down.side);r.index=frame(r.state,r.down.t,false,r)}
+ if(t>=4750)z.truckX=(z.stopX??stop)+dir*(t-4750)*1.05;
+ if(t>=5850){p.attack=null;set(p,"idle");ultimate=null;audio?.musicLevel(1);emit("ultimate.end",p);separate()}
+}
+function drawCuaUlt(z){
+ let t=z.t,dir=z.dir;if(t<850)return;
+ let x=z.truckX,L=cuaTruckLayout(x,dir),v=CUA_TRUCK;
+ let wi=Math.floor((t<3050?t:t<4750?3050:t-1700)/70)%6;
+ for(let wx of L.wheels)drawCuaEffect("FX05",wi,wx,floor-v.wheel/2,v.wheel,v.wheel,dir);
+ drawCuaEffect("FX04",0,x,L.bodyY,v.w,v.bodyH,dir);
+ if(t>=3050&&t<4750){
+   // Source FX07 falls from its top-right toward lower-left. Mirror only with truck direction.
+   const cw=286,ch=286,i=Math.min(7,Math.floor((t-3050)/170));
+   drawCuaEffect("FX07",i,L.rear-dir*cw*.40,floor-ch/2,cw,ch,dir);
+   for(let j=0;j<9;j++){
+    let a=(t-3060-j*85)/680;if(a<0||a>1)continue;
+    let spread=(j%5-2)*16,tx=(z.dropX??z.origin)+spread;
+    let bx=L.rear+(tx-L.rear)*a,by=L.cargoY+(floor-23-L.cargoY)*a*a;
+    drawCuaEffect("FX06",(Math.floor(a*16)+j)%8,bx,by,42,72,dir);
+   }
+ }
+}
 
 const extraAudio={"special.riff":"SFX-SP01A","special.riffImpact":"SFX-SP01B","special.muscle":"SFX-SP02","special.smartGlasses":"SFX-SP03","special.smoke":"SFX-SP04","music.entrance":"SFX-ENT01","music.victory":"SFX-VIC01","music.defeat":"SFX-LOS01","music.title":"MUS01","music.characters":"MUS02","music.scenario":"MUS03"};
 let stageMusicIds={},stageMusicPack=null;
@@ -275,7 +313,7 @@ airjab:{5:[25,108,-263,-228]},airpunch:{5:[25,111,-262,-228]},
 airkick:{4:[30,156,-152,-100],5:[26,111,-135,-79]},
 airheavykick:{5:[30,123,-237,-167],6:[30,168,-256,-205]}
 };
-function hitbox(p){let a=p.attack;if(!a)return null;if(isC(p)){if(a.kind.startsWith("csp")||a.kind==="ult")return null;let z=specs[a.kind],n=count(a.kind,p);if(!z||!n)return null;let window=cuaActive[a.kind]||[Math.floor(n*.48)];if(!window.includes(p.index))return null;let reach=z.throw?86:Math.max(85,z.reach*1.1),hh=Math.max(30,z.h),yy=floor+(z.y-328)-(z.air?p.lift:0);return{x:p.x+(a.facing>0?-8:-reach),y:yy,w:reach+8,h:hh}}if(isM(p)){let z=specs[a.kind];if(!(maeActive090[a.kind]||z?.active||[]).includes(p.index))return null;let reach=(z.reach+8)*M;return{x:p.x+(a.facing>0?-8*M:-reach),y:floor+(z.y-328)*M-(z.air?p.lift:0),w:reach+8*M,h:z.h*M}}if(specials[a.kind])return a.kind==="sp4"&&p.index===8?{x:p.x+(a.facing>0?20:-175),y:floor-240,w:155,h:85}:null;let s=specs[a.kind];if(s.throw){if(!active(a))return null;let reach=s.reach+8;return{x:a.facing>0?p.x-8:p.x-reach,y:floor-328+s.y,w:reach+8,h:s.h}}let b=strikes[a.kind]?.[p.index+1];if(!b)return null;let [lo,hi,top,bottom]=b;return{x:p.x+(a.facing>0?lo:-hi),y:floor+top-shift(p),w:hi-lo,h:bottom-top}}
+function hitbox(p){let a=p.attack;if(!a)return null;if(isC(p)){if(a.kind.startsWith("csp")||a.kind==="ult")return null;let z=specs[a.kind],n=count(a.kind,p);if(!z||!n)return null;let window=cuaActive[a.kind]||[Math.floor(n*.48)];if(!window.includes(p.index))return null;let reach=z.throw?45:Math.max(85,z.reach*1.1),hh=Math.max(30,z.h),yy=floor+(z.y-328)-(z.air?p.lift:0);return{x:p.x+(a.facing>0?-8:-reach),y:yy,w:reach+8,h:hh}}if(isM(p)){let z=specs[a.kind];if(!(maeActive090[a.kind]||z?.active||[]).includes(p.index))return null;let reach=(z.reach+8)*M;return{x:p.x+(a.facing>0?-8*M:-reach),y:floor+(z.y-328)*M-(z.air?p.lift:0),w:reach+8*M,h:z.h*M}}if(specials[a.kind])return a.kind==="sp4"&&p.index===8?{x:p.x+(a.facing>0?20:-175),y:floor-240,w:155,h:85}:null;let s=specs[a.kind];if(s.throw){if(!active(a))return null;let reach=s.reach+8;return{x:a.facing>0?p.x-8:p.x-reach,y:floor-328+s.y,w:reach+8,h:s.h}}let b=strikes[a.kind]?.[p.index+1];if(!b)return null;let [lo,hi,top,bottom]=b;return{x:p.x+(a.facing>0?lo:-hi),y:floor+top-shift(p),w:hi-lo,h:bottom-top}}
 function overlap(a,b){return a&&b&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function knockdown(p,side){p.attack=null;p.stun=0;p.jump=-1;p.lift=0;p.guard=p.low=false;p.down={side,t:0,land:false};set(p,"fall"+side)}
 function lifeLoss(p,n,nonlethal=false){if(training()&&$("life").checked)return 0;let before=p.hp;p.hp=Math.max(nonlethal?Math.min(1,before):0,before-n);return before-p.hp}
@@ -325,7 +363,7 @@ if(dir&&edge(dir>0?"right":"left")){if(clock-p.tapAt<300&&p.tapDir===dir){if(dir
 function separate(){for(let p of ps)p.x=clamp(p.x,100,700);let [a,b]=ps;if(Math.abs(a.lift-b.lift)>100||a.down||b.down)return;let gap=b.x-a.x,dir=gap>=0?1:-1,need=73-Math.abs(gap);if(need>0){a.x=clamp(a.x-dir*need/2,100,700);b.x=clamp(b.x+dir*need/2,100,700);if(Math.abs(a.x-b.x)<73){if(a.x===100||a.x===700)b.x=a.x+dir*73;else a.x=b.x-dir*73}}}
 function finish(){projectiles=[];ultimate=null;notice=null;preview=null;bubbles=[];stopSpeech();audio?.stopMusic();audio?.musicLevel(1);let [a,b]=ps;result=a.hp===b.hp?"EMPATE":a.hp>b.hp?"P1 GANA":"P2 GANA";if(!training()){if(a.hp!==b.hp)wins[a.hp>b.hp?0:1]++;roundWait=clock+2900;}for(let p of ps){p.attack=null;p.jump=-1;p.lift=0;p.t=0;p.index=0;if(p.hp===0){p.down=null;set(p,"fallBack");p.index=count("fallBack",p)-1}else set(p,a.hp===b.hp?"idle":p.hp>ps[1-p.id].hp?"victory":"defeat")}grapple=null;emit(round<=0?"round.time":"round.ko");if(a.hp!==b.hp){let winner=a.hp>b.hp?a:b,loser=winner===a?b:a;resultVoiceDone=false;say(loser,"defeat")}}
 function step(dt){let active=ready&&!paused&&scene==="combat"&&!entry&&!roundIntro&&!preview&&!result&&!ultimate&&!grapple&&freeze<=0;stepSimulation(dt);if(ready&&scene==="combat"&&!entry)for(let p of ps)p.x=clamp(p.x,100,700);if(active&&!result&&!ultimate&&!grapple)guardPressure(dt)}
-function stepSimulation(dt){if(!ready||paused||scene!=="combat")return;if(entry){clock+=dt;stepEntry(dt);return}if(roundIntro>0){clock+=dt;roundIntro-=dt;if(roundIntro<=0){roundIntro=0;keys.clear();emit("round.fight",null)}return}if(preview){clock+=dt;stepPreview(dt);return}if(result){clock+=dt;if(roundWait&&clock>=roundWait){if(wins.some(n=>n>=2)||roundNo>=5){setScene("results","match.win");return}else{roundNo++;reset();startRoundIntro();return}}for(let p of ps)if(p.hp>0){p.t+=dt;p.index=frame(p.state,p.t,p.state==="idle",p);if(p.state==="victory"&&!resultVoiceDone&&p.index>=(isM(p)?3:9)){resultVoiceDone=true;clipCue(p,"victory")}}return}if(ultimate){for(let p of ps){clearMotion(p);p.prev=input(p,ps[1-p.id],0)}clock+=dt;fx=fx.filter(x=>(x.t-=dt)>0);stepUltimate(dt);if(!ultimate&&ps.some(p=>p.hp<=0))finish();return}if(freeze>0){freeze-=dt;return}clock+=dt;if(training()&&$("infiniteEnergy").checked)ps.forEach(p=>p.energy=100);fx=fx.filter(x=>(x.t-=dt)>0);if(!training())round=Math.max(0,round-dt);if(audioUnlocked&&$("music").checked)audio.musicRate(!training()&&(round<=10000||ps.some(p=>p.hp<=200))?1.18:1);if(grapple){stepGrab(dt);if(!grapple)separate()}else{advance(ps[0],ps[1],dt);if(!ultimate)advance(ps[1],ps[0],dt);if(ultimate)return;separate();let hits=[];for(let p of ps){let r=ps[1-p.id],a=p.attack;if(!a||a.hit||!overlap(hitbox(p),rect(r)))continue;let s=specs[a.kind];if(s.throw&&(r.jump>=0||Math.abs(r.x-p.x)>95))continue;hits.push({p,r,a,blocked:!s.throw&&r.guard&&(s.low?r.low:!(s.air||a.kind==="sp4")||!r.low)})}for(let h of hits){if(grapple)break;h.a.hit=true;if(specs[h.a.kind].throw){beginGrab(h.p,h.r,h.a.kind);break}hurt(h.p,h.r,h.a.kind,h.blocked,h.a.facing)}}if(!grapple)stepProjectiles(dt);if(ps.some(p=>p.hp<=0)||round<=0)finish()}
+function stepSimulation(dt){if(!ready||paused||scene!=="combat")return;if(entry){clock+=dt;stepEntry(dt);return}if(roundIntro>0){clock+=dt;roundIntro-=dt;if(roundIntro<=0){roundIntro=0;keys.clear();emit("round.fight",null)}return}if(preview){clock+=dt;stepPreview(dt);return}if(result){clock+=dt;if(roundWait&&clock>=roundWait){if(wins.some(n=>n>=2)||roundNo>=5){setScene("results","match.win");return}else{roundNo++;reset();startRoundIntro();return}}for(let p of ps)if(p.hp>0){p.t+=dt;p.index=frame(p.state,p.t,p.state==="idle",p);if(p.state==="victory"&&!resultVoiceDone&&p.index>=(isM(p)?3:9)){resultVoiceDone=true;clipCue(p,"victory")}}return}if(ultimate){for(let p of ps){clearMotion(p);p.prev=input(p,ps[1-p.id],0)}clock+=dt;fx=fx.filter(x=>(x.t-=dt)>0);stepUltimate(dt);if(!ultimate&&ps.some(p=>p.hp<=0))finish();return}if(freeze>0){freeze-=dt;return}clock+=dt;if(training()&&$("infiniteEnergy").checked)ps.forEach(p=>p.energy=100);fx=fx.filter(x=>(x.t-=dt)>0);if(!training())round=Math.max(0,round-dt);if(audioUnlocked&&$("music").checked)audio.musicRate(!training()&&(round<=10000||ps.some(p=>p.hp<=200))?1.18:1);if(grapple){stepGrab(dt);if(!grapple)separate()}else{advance(ps[0],ps[1],dt);if(!ultimate)advance(ps[1],ps[0],dt);if(ultimate)return;separate();let hits=[];for(let p of ps){let r=ps[1-p.id],a=p.attack;if(!a||a.hit||!overlap(hitbox(p),rect(r)))continue;let s=specs[a.kind];if(s.throw&&(r.jump>=0||Math.abs(r.x-p.x)>(isC(p)?80:95)))continue;hits.push({p,r,a,blocked:!s.throw&&r.guard&&(s.low?r.low:!(s.air||a.kind==="sp4")||!r.low)})}for(let h of hits){if(grapple)break;h.a.hit=true;if(specs[h.a.kind].throw){beginGrab(h.p,h.r,h.a.kind);break}hurt(h.p,h.r,h.a.kind,h.blocked,h.a.facing)}}if(!grapple)stepProjectiles(dt);if(ps.some(p=>p.hp<=0)||round<=0)finish()}
 function drawSprite(p){if(isC(p)){let z=cuaFrame(p);if(z){let {f,s}=z;g.save();g.translate(p.x,floor-p.lift);g.scale(p.attack?.facing||p.facing,1);g.drawImage(f.canvas,-f.ax*s,-f.ay*s,f.sw*s,f.sh*s);g.restore()}return}if(isM(p)){let im=maestro[p.state]?.[p.index]||maestro.idle?.[0];if(im){g.save();g.translate(p.x,floor-p.lift);g.scale((p.attack?.facing||p.facing)*M,M);g.drawImage(im,-240,-380);g.restore()}return}let a=bank.animations[codes[p.state]],im=imgs[codes[p.state]];if(!a||!im)return;let i=clamp(p.index,0,a.count-1),dir=p.attack?.facing||p.facing;g.save();g.translate(p.x,floor-shift(p));// FALL02 artwork grows across the sequence. Uniform per-frame scale about the floor anchor; end matches REC02 (291/414).
 const scale=p.state==="fallFront"?([1,0.98,0.92,0.85,0.78,0.75,0.72,291/414][i]??291/414):1;g.scale(dir*scale,scale);g.drawImage(im,i%a.cols*512,Math.floor(i/a.cols)*512,512,512,-256,-420,512,512);g.restore()}
 function polygon(points,fill,stroke="#bbc9e1",width=2){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
