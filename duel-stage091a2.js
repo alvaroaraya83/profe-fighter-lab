@@ -291,7 +291,14 @@ function stepGrab(dt){let z=grapple,{p,r,k,dir,origin}=z;z.t+=dt;let d=duration(
 // Simplified fighting commands: down -> toward + one attack, or double down + heavy punch.
 const motionButtons={jab:"sp1",punch:"sp2",kick:"sp3",heavykick:"sp4"};
 function clearMotion(p){p.motion.downAt=p.motion.forwardAt=p.motion.doubleDownAt=-1000;p.motion.facing=0}
-function motionCommand(p,r,i,edge,dir,cmd){if(isM(p))return maestroMotion(p,r,i,edge,dir,cmd);
+// Cuantico: hold away and press one action. No timed sequences.
+function cuaMotion(p,r,i,dir,cmd){
+ if(p.jump>=0||p.attack||p.stun||p.down||i.guard||i.up||i.down)return cmd;
+ const facing=r.x>=p.x?1:-1;
+ if(dir!==-facing)return cmd;
+ return ({jab:"sp1",punch:"sp2",kick:"sp3",heavykick:"sp4",grab:"ult"})[cmd]||cmd;
+}
+function motionCommand(p,r,i,edge,dir,cmd){if(isC(p))return cuaMotion(p,r,i,dir,cmd);if(isM(p))return maestroMotion(p,r,i,edge,dir,cmd);
  let m=p.motion,facing=r.x>=p.x?1:-1;
  if(p.jump>=0||p.attack||p.stun||p.down||p.guard&&i.guard||i.guard||i.up){clearMotion(p);return cmd}
  if(m.facing&&m.facing!==facing)clearMotion(p);
