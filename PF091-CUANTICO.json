@@ -1,6 +1,6 @@
 {
   "schema": "pf-cuantico-v091a1",
-  "version": "0.9.1 Alpha 1",
+  "version": "0.9.1 Alpha 1 · Test 2",
   "base": "sprites/CUANTICO/",
   "cell": [
     480,
@@ -71,10 +71,10 @@
     "MOV06": {
       "file": "CUA-MOV06.png",
       "grid": [
-        8,
+        9,
         1
       ],
-      "referenceHeight": 520
+      "referenceHeight": 465
     },
     "BLK01": {
       "file": "CUA-BLK01.png",
@@ -154,7 +154,7 @@
         4,
         2
       ],
-      "referenceHeight": 325
+      "referenceHeight": 335
     },
     "ATK09": {
       "file": "CUA-ATK09.png",
@@ -170,7 +170,7 @@
         10,
         1
       ],
-      "referenceHeight": 440
+      "referenceHeight": 336
     },
     "ATK11": {
       "file": "CUA-ATK11.png",
@@ -178,7 +178,7 @@
         4,
         1
       ],
-      "referenceHeight": 655
+      "referenceHeight": 675
     },
     "ATK12": {
       "file": "CUA-ATK12.png",
@@ -186,18 +186,7 @@
         6,
         1
       ],
-      "referenceHeight": 530,
-      "cuts": [
-        [
-          0,
-          310,
-          650,
-          1040,
-          1488,
-          1850,
-          2172
-        ]
-      ]
+      "referenceHeight": 463
     },
     "GRB01": {
       "file": "CUA-GRB01.png",
@@ -205,7 +194,7 @@
         4,
         1
       ],
-      "referenceHeight": 391
+      "referenceHeight": 435
     },
     "GRB02": {
       "file": "CUA-GRB02.png",
@@ -245,7 +234,7 @@
         6,
         2
       ],
-      "referenceHeight": 340
+      "referenceHeight": 305
     },
     "DIZ01": {
       "file": "CUA-DIZ01.png",
@@ -261,20 +250,7 @@
         8,
         1
       ],
-      "referenceHeight": 407,
-      "cuts": [
-        [
-          0,
-          250,
-          483,
-          708,
-          953,
-          1194,
-          1462,
-          1753,
-          2172
-        ]
-      ]
+      "referenceHeight": 407
     },
     "DWN02": {
       "file": "CUA-DWN02.png",
@@ -290,7 +266,7 @@
         4,
         2
       ],
-      "referenceHeight": 330
+      "referenceHeight": 332
     },
     "REC02": {
       "file": "CUA-REC02.png",
@@ -298,7 +274,7 @@
         4,
         2
       ],
-      "referenceHeight": 345
+      "referenceHeight": 356
     },
     "ENT01": {
       "file": "CUA-ENT01.png",
@@ -413,5 +389,6 @@
       ],
       "referenceHeight": 0
     }
-  }
+  },
+  "revision": 2
 }
