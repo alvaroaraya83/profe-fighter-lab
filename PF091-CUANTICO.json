@@ -1,0 +1,417 @@
+{
+  "schema": "pf-cuantico-v091a1",
+  "version": "0.9.1 Alpha 1",
+  "base": "sprites/CUANTICO/",
+  "cell": [
+    480,
+    440
+  ],
+  "anchor": [
+    240,
+    380
+  ],
+  "standingHeight": 330,
+  "animations": {
+    "BASE": {
+      "file": "CUA-BASE.png",
+      "grid": [
+        1,
+        1
+      ],
+      "referenceHeight": 1225
+    },
+    "IDLE01": {
+      "file": "CUA-IDLE01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 520
+    },
+    "MOV01": {
+      "file": "CUA-MOV01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 527
+    },
+    "MOV02": {
+      "file": "CUA-MOV02.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 540
+    },
+    "MOV03": {
+      "file": "CUA-MOV03.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 470
+    },
+    "MOV04": {
+      "file": "CUA-MOV04.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 459
+    },
+    "MOV05": {
+      "file": "CUA-MOV05.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 527
+    },
+    "MOV06": {
+      "file": "CUA-MOV06.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 520
+    },
+    "BLK01": {
+      "file": "CUA-BLK01.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 686
+    },
+    "BLK02": {
+      "file": "CUA-BLK02.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 685
+    },
+    "ATK01": {
+      "file": "CUA-ATK01.png",
+      "grid": [
+        6,
+        1
+      ],
+      "referenceHeight": 543
+    },
+    "ATK02": {
+      "file": "CUA-ATK02.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 476
+    },
+    "ATK03": {
+      "file": "CUA-ATK03.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 690
+    },
+    "ATK04": {
+      "file": "CUA-ATK04.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 526
+    },
+    "ATK05": {
+      "file": "CUA-ATK05.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 510
+    },
+    "ATK06": {
+      "file": "CUA-ATK06.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 425
+    },
+    "ATK07": {
+      "file": "CUA-ATK07.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 675
+    },
+    "ATK08": {
+      "file": "CUA-ATK08.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 325
+    },
+    "ATK09": {
+      "file": "CUA-ATK09.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 453
+    },
+    "ATK10": {
+      "file": "CUA-ATK10.png",
+      "grid": [
+        10,
+        1
+      ],
+      "referenceHeight": 440
+    },
+    "ATK11": {
+      "file": "CUA-ATK11.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 655
+    },
+    "ATK12": {
+      "file": "CUA-ATK12.png",
+      "grid": [
+        6,
+        1
+      ],
+      "referenceHeight": 530,
+      "cuts": [
+        [
+          0,
+          310,
+          650,
+          1040,
+          1488,
+          1850,
+          2172
+        ]
+      ]
+    },
+    "GRB01": {
+      "file": "CUA-GRB01.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 391
+    },
+    "GRB02": {
+      "file": "CUA-GRB02.png",
+      "grid": [
+        4,
+        1
+      ],
+      "referenceHeight": 557
+    },
+    "HIT01": {
+      "file": "CUA-HIT01.png",
+      "grid": [
+        6,
+        1
+      ],
+      "referenceHeight": 509
+    },
+    "HIT02": {
+      "file": "CUA-HIT02.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 408
+    },
+    "HIT03": {
+      "file": "CUA-HIT03.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 437
+    },
+    "HIT05": {
+      "file": "CUA-HIT05.png",
+      "grid": [
+        6,
+        2
+      ],
+      "referenceHeight": 340
+    },
+    "DIZ01": {
+      "file": "CUA-DIZ01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 448
+    },
+    "DWN01": {
+      "file": "CUA-DWN01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 407,
+      "cuts": [
+        [
+          0,
+          250,
+          483,
+          708,
+          953,
+          1194,
+          1462,
+          1753,
+          2172
+        ]
+      ]
+    },
+    "DWN02": {
+      "file": "CUA-DWN02.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 342
+    },
+    "REC01": {
+      "file": "CUA-REC01.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 330
+    },
+    "REC02": {
+      "file": "CUA-REC02.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 345
+    },
+    "ENT01": {
+      "file": "CUA-ENT01.png",
+      "grid": [
+        8,
+        2
+      ],
+      "referenceHeight": 317
+    },
+    "VIC01": {
+      "file": "CUA-VIC01.png",
+      "grid": [
+        5,
+        2
+      ],
+      "referenceHeight": 305
+    },
+    "LOS01": {
+      "file": "CUA-LOS01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 507
+    },
+    "SPC01": {
+      "file": "CUA-SPC01.png",
+      "grid": [
+        5,
+        2
+      ],
+      "referenceHeight": 326
+    },
+    "SPC02": {
+      "file": "CUA-SPC02.png",
+      "grid": [
+        5,
+        2
+      ],
+      "referenceHeight": 345
+    },
+    "SPC03": {
+      "file": "CUA-SPC03.png",
+      "grid": [
+        6,
+        2
+      ],
+      "referenceHeight": 331
+    },
+    "ULT01": {
+      "file": "CUA-ULT01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 444
+    },
+    "FX01": {
+      "file": "CUA-FX01.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 0,
+      "unverifiedGrid": true
+    },
+    "FX02": {
+      "file": "CUA-FX02.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 0
+    },
+    "FX03": {
+      "file": "CUA-FX03.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 0
+    },
+    "FX04": {
+      "file": "CUA-FX04.png",
+      "grid": [
+        1,
+        1
+      ],
+      "referenceHeight": 0
+    },
+    "FX05": {
+      "file": "CUA-FX05.png",
+      "grid": [
+        6,
+        1
+      ],
+      "referenceHeight": 0
+    },
+    "FX06": {
+      "file": "CUA-FX06.png",
+      "grid": [
+        8,
+        1
+      ],
+      "referenceHeight": 0
+    },
+    "FX07": {
+      "file": "CUA-FX07.png",
+      "grid": [
+        4,
+        2
+      ],
+      "referenceHeight": 0
+    }
+  }
+}
