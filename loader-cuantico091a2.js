@@ -70,7 +70,10 @@ function analyze(im,k,entry,cfg){
  // Effects with multiple detached particles need cell-based crops and stable origin.
  let cw=w/cols,ch=h/rows;
  for(let r=0;r<rows;r++){const y0=Math.round(r*ch),y1=Math.round((r+1)*ch);const cuts=[];
-  for(let i=0;i<cols;i++){const x0=Math.round(i*cw),x1=Math.round((i+1)*cw);cuts.push(x0);
+  let edges=Array.from({length:cols+1},(_,i)=>Math.round(i*cw));
+  if(k==="FX01"){const hist=new Uint32Array(w);for(let y=y0;y<y1;y++)for(let x=0;x<w;x++)if(p[(y*w+x)*4+3]>80)hist[x]++;
+    for(let i=1;i<cols;i++){let best=Infinity,at=edges[i];for(let x=Math.max(edges[i-1]+Math.round(cw*.5),Math.round(i*cw-cw*.24));x<=Math.min(w-1,Math.round(i*cw+cw*.24));x++){let score=hist[x]+Math.abs(x-i*cw)*.12;if(score<best){best=score;at=x}}edges[i]=at;}}
+  for(let i=0;i<cols;i++){const x0=edges[i],x1=edges[i+1];cuts.push(x0);
    const sw=x1-x0,sh=y1-y0,can=frameCanvas(sw,sh),cx=can.getContext("2d"),d=cx.createImageData(sw,sh);let any=false;
    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const j=((y+y0)*w+x+x0)*4,i=(y*sw+x)*4;d.data.set(p.subarray(j,j+4),i);if(d.data[i+3]<8)d.data[i+3]=0;if(d.data[i+3]>25)any=true}
    cx.putImageData(d,0,0);if(!any)warnings.push("F"+(frames.length+1)+" vacío");
@@ -82,8 +85,9 @@ function analyze(im,k,entry,cfg){
 }
 
 const map={idle:"IDLE01",forward:"MOV01",back:"MOV02",run:"MOV03",dash:"MOV04",crouch:"MOV05",jump:"MOV06",block:"BLK01",lowblock:"BLK02",jab:"ATK01",punch:"ATK02",kick:"ATK03",heavykick:"ATK04",lowjab:"ATK05",uppercut:"ATK06",lowkick:"ATK07",sweep:"ATK08",airjab:"ATK09",airpunch:"ATK10",airkick:"ATK11",airheavykick:"ATK12",grab:"GRB01",grab2:"GRB02",hitLight:"HIT01",hitStrong:"HIT02",hitLow:"HIT03",hitGrab:"HIT05",fallBack:"DWN01",fallFront:"DWN02",recoverBack:"REC01",recoverFront:"REC02",dizzy:"DIZ01",entrance:"ENT01",victory:"VIC01",defeat:"LOS01",csp1:"SPC01",csp2:"SPC02",csp3:"SPC03",cUltimate:"ULT01"};
+function compactEffects(frames){let boxes=frames.map(f=>{let p=f.canvas.getContext("2d").getImageData(0,0,f.sw,f.sh).data,l=f.sw,r=0,t=f.sh,b=0;for(let y=0;y<f.sh;y++)for(let x=0;x<f.sw;x++)if(p[(y*f.sw+x)*4+3]>24){l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1)}return r>l&&b>t?{l:Math.max(0,l-2),t:Math.max(0,t-2),r:Math.min(f.sw,r+2),b:Math.min(f.sh,b+2)}:null});let w=Math.max(1,...boxes.map(b=>b?b.r-b.l:0)),h=Math.max(1,...boxes.map(b=>b?b.b-b.t:0));return frames.map((f,i)=>{let c=frameCanvas(w,h),b=boxes[i];if(b){let bw=b.r-b.l,bh=b.b-b.t;c.getContext("2d").drawImage(f.canvas,b.l,b.t,bw,bh,(w-bw)/2,(h-bh)/2,bw,bh)}return {...f,canvas:c,sw:w,sh:h,ax:w/2,ay:h/2}})}
 async function load(progress=()=>{}){let r=await fetch("PF091-CUANTICO.json?rev=3");if(!r.ok)throw Error("Manifiesto CUA HTTP "+r.status);pack=await r.json();const all={},warnings=[],entries=Object.entries(pack.animations);let done=0;
-for(let j=0;j<entries.length;j+=4){await Promise.all(entries.slice(j,j+4).map(async([k,e])=>{let im=await img(pack.base+e.file+"?combat=1");let a=analyze(im,k,e,{});if(a.warnings.length)warnings.push(k+": "+a.warnings.join("; "));all[k]={frames:a.frames,scale:a.scale};progress(++done,entries.length)}))}
+for(let j=0;j<entries.length;j+=4){await Promise.all(entries.slice(j,j+4).map(async([k,e])=>{let im=await img(pack.base+e.file+"?combat=1");let a=analyze(im,k,e,{});if(a.warnings.length)warnings.push(k+": "+a.warnings.join("; "));all[k]={frames:k==="FX01"||k==="FX05"?compactEffects(a.frames):a.frames,scale:a.scale};progress(++done,entries.length)}))}
 const out={};for(const [k,v] of Object.entries(map))out[k]=all[v];out.blow=out.punch;out.hitAir=out.hitStrong;for(const k of ["FX01","FX02","FX03","FX04","FX05","FX06","FX07","BASE"])out[k]=all[k];
 // Reuse matching terminal frames at recovery joins; no re-scaling each pose.
 for(const [r,f] of [["recoverBack","fallBack"],["recoverFront","fallFront"]]){let z=out[f],dest=out[r];let last=z.frames.at(-1);dest.frames[0]={...last,scaleOverride:z.scale};dest.frames[dest.frames.length-1]={...out.idle.frames[0],scaleOverride:out.idle.scale}}
