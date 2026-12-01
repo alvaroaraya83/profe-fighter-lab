@@ -1,0 +1,3 @@
+# PROFE FIGHTER 0.9.1 Alpha 2 — Cuántico
+
+Combat build separate from 0.9.0 and calibration lab. Three selectable fighters; all 47 CUA files loaded using Alpha 1 Test 3 calibration. FX01 layout inferred from image aspect/alpha bands, pending visual validation. CUA specials and ultimate use provisional damage, hitboxes, animation timing and generic impact audio. No CUA-specific recorded audio or dialogue supplied. Existing CHR05 portrait reused. HIT04 not supplied: use HIT02 for aerial reaction. SPC04 uses SPC01–03 in sequence. Training, local two-player and CPU inherited. Syntax verified, browser gameplay not yet tested. Old files untouched.
